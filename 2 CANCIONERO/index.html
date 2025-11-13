@@ -1,0 +1,1694 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+    <meta charset="UTF-8">
+    <head>
+    <!-- Etiqueta de verificación de Google -->
+    <meta name="google-site-verification" content="FKy1HD4czX2M195czjZFlsnJzFM58Mb3ZAck-P4UlPs" />
+    <meta name="google-site-verification" content="FKy1HD4czX2M195czjZFlsnJzFM58Mb3ZAck-P4UlPs" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancionero Digital Boliviano</title>
+    <meta name="description" content="Cancionero educativo boliviano con letras, audios y recursos para docentes y estudiantes.">
+    <meta name="keywords" content="cancionero digital, canciones bolivianas, música educativa, educación Bolivia">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Pantalla de entrada -->
+<div id="entrada">
+    <div class="fondo-animado"></div>
+    <div class="contenido-entrada">
+        <h1 class="titulo-animado">CANCIONERO EDUCATIVO BOLIVIANO </h1>
+        <style>
+/* ======== CONFIGURACIÓN GENERAL ======== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #1b1b1b;
+    color: #f2f2f2;
+    overflow-x: hidden;
+}
+
+/* ======== PANTALLA DE ENTRADA ======== */
+#entrada {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #3a1f04, #5c2c2c, #1b1b1b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Fondo animado */
+.fondo-animado {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,0,0,0.2) 0%, transparent 70%),
+                radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    background-size: 200% 200%;
+    animation: movimiento-fondo 10s linear infinite;
+    z-index: 0;
+}
+
+@keyframes movimiento-fondo {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Texto animado */
+.contenido-entrada {
+    position: relative;
+    text-align: center;
+    z-index: 1;
+}
+
+.titulo-animado {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #f9d7c2;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: entrada-texto 3s ease-in-out forwards;
+    opacity: 0;
+}
+
+@keyframes entrada-texto {
+    0% {
+        transform: translateY(-50px);
+        opacity: 0;
+        color: #8b0000;
+    }
+    50% {
+        transform: translateY(10px);
+        opacity: 0.8;
+        color: #b94a4a;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+        color: #f9d7c2;
+    }
+}
+
+/* Botón de ingresar */
+.boton-flotante {
+    background: linear-gradient(135deg, #6b1e1e, #b94a4a);
+    border: none;
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    margin-top: 40px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    transition: all 0.3s ease-in-out;
+    animation: flotar 6s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.boton-flotante:hover {
+    background: linear-gradient(135deg, #b94a4a, #ff6666);
+    box-shadow: 0 0 30px rgba(255, 100, 100, 0.6);
+    transform: scale(1.05);
+}
+
+/* ======== CONTENIDO PRINCIPAL ======== */
+.oculto {
+    display: none;
+}
+
+#contenido {
+    padding: 20px;
+    background-color: #2b2b2b;
+    animation: aparecer 1s ease-in-out forwards;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background-color: #3a1f04;
+    border-bottom: 3px solid #b94a4a;
+    color: #f5d5c0;
+}
+
+header h2 {
+    font-size: 2rem;
+    margin: 0 0 10px;
+    text-shadow: 0 0 10px rgba(185, 74, 74, 0.5);
+}
+
+/* Buscador */
+#buscador {
+    width: 60%;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+    background-color: #4b2b2b;
+    color: #fff;
+}
+
+#buscador:focus {
+    width: 70%;
+    background-color: #5e3a3a;
+}
+
+/* ======== TARJETAS DE HIMNOS ======== */
+#himnos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.himno {
+    background-color: #2b1f1f;
+    border: 1px solid #4a2b2b;
+    border-radius: 15px;
+    width: 300px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 15px rgba(185, 74, 74, 0.2);
+}
+
+.himno:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(255, 100, 100, 0.5);
+}
+
+.himno img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: transform 0.4s ease;
+}
+
+.himno:hover img {
+    transform: scale(1.05);
+}
+
+.himno h3 {
+    color: #f2c2a0;
+    margin-bottom: 10px;
+}
+
+.himno p {
+    font-size: 0.9rem;
+    color: #ddd;
+    line-height: 1.4;
+}
+
+.himno a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #ff8888;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.himno a:hover {
+    color: #ffffff;
+}
+
+/* ======== BOTÓN PDF ======== */
+#descargarPdf {
+    display: block;
+    margin: 40px auto;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, mediumslateblue, mediumorchid);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: all 0.3s ease-in-out;
+}
+
+#descargarPdf:hover {
+    background: linear-gradient(135deg, #ff6666, #b94a4a);
+    box-shadow: 0 0 25px rgba(255, 80, 80, 0.5);
+    transform: scale(1.05);
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 768px) {
+    #buscador {
+        width: 90%;
+    }
+    .himno {
+        width: 90%;
+    }
+    .titulo-animado {
+        font-size: 2rem;
+    }
+}
+</style>
+
+        <button id="btn-ingresar" class="boton-flotante">Ingresar</button>
+    </div>
+</div>
+
+<!-- Contenido principal -->
+<div id="contenido" class="oculto">
+    <header>
+        <h2>HIMNOS DE BOLIVIA</h2>
+        <input type="text" id="buscador" placeholder="Buscar himno...">
+    </header>
+
+    <div id="himnos">
+        <!-- Himno 1 -->
+        <div class="himno" data-nombre="Himno a las escuelas rurales">
+            <h3>HIMNO A LAS ESCUELAS RURALES</h3>
+             <h3>Letra: Luis García</h3>
+              <h3>Música: Mariano Zubieta.</h3>
+            <a href="https://youtu.be/I9mBnrZl_v4?si=oQbp-_vk5uOUFhxV" target="_blank">
+
+        <img src="IMAGEN/rural.jpg" alt="Bandera de Bolivia">
+        </a>
+  <pre class="letra">
+
+Di tu canción de lucha juventud
+bella promesa de liberación hay
+corazones en la esclavitud la
+redención es el bello ideal.
+
+Vamos al campo a luchar por él
+desde la nueva escuela rural
+queremos niños libres como las
+aves para formar mejor la humanidad.
+
+Adelante noble juventud
+vive y enseña el credo social
+abre los libros; las puertas de amor y luz
+pasen tus niños, Bolivia ideal.
+    </pre>
+    </p>
+    <h3>HISTORIA</h3>
+            <a href="#">En el camino duro que tuvo la conformación de las escuelas rurales en el país, sucedió tiempos en los que sucedía que los campesinos construían unas 400 escuelas por año y el estado no podía fiscalizar los establecimientos y los maestros, los habitantes campesinos pagaban a los maestros rurales, además estos eran muy escasos. Los indígenas, los campesinos y maestros rurales desde entonces pasaron a ser parte del desarrollo nacional</a>
+        </div>
+
+        <!-- Himno 2 -->
+        <div class="himno" data-nombre="Himno al Mariscal Sucre">
+            <h3>HIMNO AL MARISCAL SUCRE</h3>
+            <h3>Letra:Jacobo Ramallo</h3>
+        
+             
+           <a href="https://youtu.be/FP91N5JnAfk?si=vKB-34bRsHy8Cibm" target="_blank">
+
+        <img src="IMAGEN/MARISCAL SUCRE.jpg" alt="Bandera de Bolivia">
+        </a>
+      <pre class="letra">
+Al gran Sucre, la gloría del mundo
+recordemos con himnos de paz;
+él nos dio libertad con su sangre,
+y su nombre, su nombre inmortal.
+
+De Ayacucho, en el campo su espada
+como rayo del cielo brilló
+y a su luz se mostraron gloriosos,
+libres, libres los hijos del sol.
+
+
+El altar de la patria es hermoso
+con la imagen del gran Mariscal,
+vengador de los incas sublime,
+que nos dio libertad, libertad.
+
+Bendigamos el nombre querido,
+de Bolivia su noble blasón,
+que venciendo al olvido y al tiempo,
+viva siempre recuerdos de amor.
+
+Al gran Sucre, la gloria del mundo,
+recordemos con himnos de paz.
+Él nos dio libertad con su sangre,
+y su nombre, su nombre inmortal.
+
+    </pre>
+      <H3>HISTORIA</H3>
+            <a href="">El Himno a Sucre fue escrito en memoria al Gran Mariscal de Ayacucho Antonio José De Sucre, que nació el 3 de febrero de 1795 en Cumaná, Venezuela, fue asesinado con 4 balas de fusil, en la encrucijada de Barruecos el 4 de junio de 1830 a los 35 años de edad. El Himno a Sucre está compuesto por 4 estrofas. Tiene como autores en letra al Dr. Jacobo Ramallo y en música Dn. Marcelino Hidalgo.</a>
+        </div>
+
+        <!-- Himno 3 -->
+        <div class="himno" data-nombre="Día de la bandera nacional">
+            <h3>DIA DE LA BANDERA NACIONAL </h3>
+             <h3>Letra:Ricardo Mujía  </h3>
+        <h3>Musica:Manuel Benavente </h3>
+            <a href="https://youtu.be/jxI4jHi9U_0?si=ctZSwwLfw40pwPPe" target="_blank">
+
+        <img src="IMAGEN/bandera.jpg" alt="Bandera de Bolivia">
+        </a>
+        <pre class="letra">
+
+Pabellón tricolor que te ostentas
+de Bolivia en el cielo radiante,
+como el iris de gloria triunfante,
+como emblema de paz y de unión.
+
+En tus pliegues benditos acoges
+los anhelos del pueblo que te ama,
+que en las cumbres andinas te aclama
+y te rinde homenaje de amor.
+
+Si el clarín de la guerra resuena
+y nos llama a la cruenta batalla,
+nuestros pechos serán la muralla
+que resista con fe y con valor.
+
+Las cornetas que dicen tu nombre
+desgranando a los vientos sus notas,
+vibrarán en las playas remotas
+sobre el mar que tus plantas besó.
+
+Pabellón tricolor con tus franjas
+de laurel, de oro vivo y de fuego;
+por ti elevo a los cielos mi ruego,
+por ti ofrezco mi vida al Señor.
+    </pre>
+<H3> HISTORIA </H3>
+            <a href="">El HIMNO A LA BANDERA BOLIVIANA fue escrito en honor a este sacrosanto emblema, nació el 17 de agosto de 1825 para dar a conocer la formación de nacionalidad ante América y el Mundo. La primera Asamblea Deliberante del 17 de agosto de 1825, fijó los colores de la y una roja al centro; en la faja central, cinco estrellas de color oro rodeado por ramas de olivo y laurel. El año 1826 se modifican los colores con: amarillo en la parte superior. Roja al centro y verde en la parte inferior. Y durante la Presidencia de Gregorio Pacheco, el año 1888 se modifica definitivamente como la tenemos hoy: rojo, amarillo y verde.</a>
+        </div>
+
+        <!-- Himno 4 -->
+        <div class="himno" data-nombre="Himno nacional al Estado Plurinacional de Bolivia">
+            <h3>HIMNO AL ESTADO PLURINACIONAL DE BOLIVIA</h3>
+             <h3>Letra: José Ignacio Sanjines </h3>
+<h3>   Musica: Benedetto Vincentti.</h3>
+            <a href="https://youtu.be/k9rXjhcSiZk?si=vMiY5QRRwiWGqOSd" target="_blank">
+        <img src="IMAGEN/14.jpg" alt="Bandera de Bolivia">
+    </a>
+            <pre class="letra">
+Bolivianos: el hado propicio
+coronó nuestros votos y anhelo;
+es ya libre, ya libre este suelo,
+ya cesó su servil condición.
+
+Al estruendo marcial que ayer fuera
+y al clamor de la guerra horroroso
+siguen hoy, en contraste armonioso,
+dulces himnos de paz y de unión.
+
+II
+
+Loor eterno a los bravos guerreros,
+heroico valor y firmeza
+conquistaron las glorias que empieza
+hoy Bolivia feliz a gozar.
+
+Que sus nombres el mármol y el bronce
+a remotas edades trasmitan
+y en sonoros cantares repitan: Libertad, libertad,libertad.
+
+III
+
+Aquí alzó la justicia su trono
+que la vil opresión desconoce,
+y en su timbre glorioso legose
+libertad, libertad, libertad.
+
+Esta tierra inocente y hermosa
+que ha debido a Bolívar su nombre
+es la patria feliz donde el hombre
+goza el bien de la dicha y la paz.
+
+IV
+
+Si extranjero poder alqún día
+sojuzgar a Bolivia intentare,
+al destino fatal se prepare
+que amenaza a soberbio invasor.
+
+Que los hijos del grande Bolívar
+han ya mil y mil veces jurado
+morir antes que ver humillado
+de la patria el augusto pendón.
+
+CORO
+
+De la patria el alto nombre
+en glorioso esplendor conservemos
+y en sus aras de nuevo juremos
+¡Morir antes que esclavos vivir!.
+        </pre>
+
+    <H3>HISTORIA </H3>
+            <a> El Himno Nacional fue compuesto por Leopoldo Benedetto Vincenti, con letra de José Ignacio de Sanjinés. Se estrenó el 18 de noviembre de 1845 y representa el espíritu patriótico del pueblo boliviano.</a>
+        </div>
+
+        <!-- Himno 5 -->
+        <div class="himno" data-nombre="Salve oh Patria">
+           <H3>  SALVE ¡OH! PATRIA </h3>
+        <h3> Letra: José Aguirre </h3>
+        <h3>Música: Bernardino Gonzales </h3>
+            <a href="https://youtu.be/E3_avQQ4UZY?si=CseWTIcz8lrT77Em" target="_blank">
+
+        <img src="IMAGEN/SALVEjpg.jpg" alt="Bandera de Bolivia">
+        </a>
+             <pre class="letra">
+Salve, ¡Oh! Patria
+
+CORO
+
+Salve, salve ¡oh! tierra feraz bendecida,
+Salve, salve ¡oh! Patria fecunda en valor.
+Nuestro orgullo es deberte la vida
+nuestro anhelo es morir por tu honor.
+Salve ¡oh! Patria… Salve
+
+Si atesora La Paz tu civismo,
+también Charcas la culta está en ti.
+Cochabamba probó su heroísmo,
+tu riqueza sin par Potosí.
+
+Pando y Beni tu hermoso futuro,
+y te brinda su edén Santa Cruz.
+El poder de tus brazos Oruro
+y Tarija su tipo andaluz (bis).
+
+CORO
+
+Salve, salve ¡oh! etc… etc…
+
+Tocopilla, Cobija y Calama,
+Mejillones en el Litoral,
+nuestra Patria constante reclama,
+Antofagasta en las playas del mar.
+
+Ni tiranos jamás ni invasores
+oscurezcan tu gran porvenir,
+o al redoble de alegres tambores
+marcha ¡oh pueblo! cantando a vencer.
+
+CORO
+
+Salve, salve ¡oh! etc… etc…
+    </pre>
+    <H3> HISTORIA </H3>
+            <a href="#">El himno «Salve, ¡Oh! Patria» es mucho más que una melodía; es el latido del corazón de Bolivia. Con sus letras vibrantes y emotivas, despierta el orgullo de ser boliviano, recordándonos la valentía de nuestros antepasados que defendieron nuestra libertad. Este himno no solo resalta la riqueza de nuestra historia y cultura, sino que también celebra la inmensa belleza de nuestra tierra. Es un canto de unidad, esperanza y resistencia, que une a todos los bolivianos bajo un mismo ideal: el amor y compromiso por nuestra patria.</a>
+        </div>
+
+        <!-- Himno 6 -->
+        <div class="himno" data-nombre="Himno al departamento La Paz">
+            <h3>  HIMNO AL DEPARTAMENTO DE LA PAZ</h3>
+        <h3> Letra: José Ricardo Bustamante </h3>
+        <h3> Música: Eloy Salmón Ampuero</h3>
+             <a href="https://youtu.be/DbflTEpeITM?si=xXG5b9599FStFlWA" target="_blank">
+
+        <img src="IMAGEN/15.jpg" alt="Bandera de Bolivia">
+        </a>
+             <pre class="letra">
+La Paz que en este día
+de julio se engalana,
+con timbres de que ufana
+recuerda a su esplendor.
+
+
+Patriótica armonía
+de pueblos cuya historia,
+ligada está en la gloria
+de su ínclito valor.
+
+Coro:
+Saludando de julio el gran día
+que es el pueblo paceño blasón.
+Celebremos con grata armonía
+de valientes y libres la unión.
+
+Los timbres de su fama,
+la América en un templo
+conserva como ejemplo
+de honor y de virtud.
+
+Y al fuego que la inflama,
+su suelo viendo hollado,
+se inspira en el pasado
+su heroica juventud
+
+
+Coro:
+Saludando de julio... etc.
+Titánicos guerreros
+del cielo como gracia la invicta democracia
+nos dieron por pendón.
+
+Si alguno hollar sus fueros
+intenta en lo futuro,
+será de bronce un muro
+de América la unión.
+
+Coro:
+Saludando de julio... etc.
+
+De América al destino
+bendiga siempre el cielo
+que aquí en su noble suelo
+nació la libertad.
+
+Y admire quien hoy sueña
+tenernos por esclavos,
+de libres y de bravos
+la historia ya inmortal.
+
+Coro:
+Saludando de julio... etc.
+
+De unión la santa enseña
+de hoy, más el continente
+coloque allá en la frente
+del Andes colosal.
+
+Su cetro diamantino
+radiante en nuestras zonas
+deslumbre a las coronas
+que aún odian la igualdad.
+
+Coro:
+Saludando de julio... etc.
+
+
+    </pre>
+          <H3>HISTORIA</H3>
+            <a href="#">El Himno a La Paz, fue escrito en homenaje a la Revolución del 16 de julio de 1809.  También un 16 de Julio de 1863 a las dos de la tarde fue estrenado en el viejo Loreto, donde actualmente se encuentra el Palacio Legislativo.
+En la Sesión de Honor, fueron presentados Ricardo José Bustamante, poeta romántico de La Paz y Bolivia y el concertista Eloy Salmón autores de la letra y música del himno, al mismo tiempo fueron reconocidos y premiados por el Presidente de la República José María de Achá.
+        </a>
+        </div>
+
+        <!-- Himno 7 -->
+        <div class="himno" data-nombre="Himno al departamento Santa Cruz">
+             <h3>  HIMNO AL DEPARTAMENTO DE  SANTA CRUZ </h3>
+        <h3> Letra:Felipe Leonor Ribera  </h3>
+        <h3> Música:Gastón Guillaux Humery </h3>
+          <a href="https://youtu.be/uNkh9lscBgg?si=OSxU3S0q-r74uyaA" target="_blank">
+        <img src="IMAGEN/SZ.jpg" alt="Bandera de Bolivia">
+        </a>
+            <pre class="letra">
+La España grandiosa
+con hado benigno
+aquí plantó el signo
+de la redención.
+
+Y surgió en su sombra
+un pueblo eminente
+de límpida frente
+de leal corazón.
+
+Bajo el cielo más puro de América
+y en la tierra de Ñuflo de Chávez,
+libertad van trinando las aves
+de su veste ostentando el primor.
+
+De las flores del mundo galano
+su ambrosía perfumada ofreciendo
+libertad, libertad van diciendo
+en efluvios de paz y de amor.
+
+De entusiasmo y de fe rebosante
+venga el hombre y repita ese coro
+que en la tierra del árbol del oro
+siempre libre y feliz ha de ser.
+
+Que natura, con pródiga mano
+derramó en nuestro suelo sus dones,
+su grandeza, sus bellos florones
+sus mil fuentes de gloria y poder.
+
+Siempre libres, cruceños, seamos
+cual lo son nuestras aves y flores
+y sepamos vencer los rigores
+del que intente a la patria oprimir.
+
+
+Nuestros nombres en tal hora son sangre
+en la historia dejemos escrito,
+repitiendo de Warnes el grito:
+"A vencer o con gloria morir".
+
+
+
+    </pre>
+    <H3>HISTORIA</H3>
+            <a href="#">  El himno a Santa Cruz fue escrito en memoria a la Revolución Libertaria de Santa Cruz de la Sierra del 24 de septiembre de 1810 que fue encabezada por los patriotas José Vicente Seoane, Eustaquio Moldes y otros.
+
+El Himno fue estrenado y ejecutado el 10 de diciembre de 1920 en la Plaza 24 de septiembre, momento en el que se procedió a la entrega del monumento al Cnel. Ignacio Warnes. 
+        </a>
+        </div>
+
+        <!-- Himno 8 -->
+        <div class="himno" data-nombre="Himno al departamento de Tarija">
+          <H3>  HIMNO AL DEPARTAMENTO DE TARIJA </h3>
+        <h3> Letra:Tomás O'Connor D'Arlach  </h3>
+        <h3> Música:Juan Fiori </h3>
+              <a href="https://youtu.be/1lmaz1g7Gn0?si=7HYE-Y3qWLC2M_-n" target="_blank">
+
+        <img src="IMAGEN/TARIJA.jpg" alt="Bandera de Bolivia">
+        </a>
+              <pre class="letra">
+Tarijeños, la fama pregona
+nuestra gloría y heroico valor;
+bravos hijos de Méndez nos llaman
+de la patria, el orgullo y honor.
+
+De los héroes del quince de abril
+tremolemos el bello pendón
+y llevamos la noble divisa:
+patria, ley, libertad, religión.
+
+
+Ni tiranos ni déspotas nunca
+nuestro orgullo podrán abatir;
+somos libres y a ser iay! esclavos,
+preferimos mil veces morir.
+
+Somos libres, cual libre es el cóndor
+que el espacio recorre veloz;
+tarijeños, más rey no tenemos
+en la tierra y el cielo que Dios.
+
+Sólo amamos la industria, el trabajo
+dulces bienes que brinda la paz;
+con amor para todos, con odio
+para nadie en el pedio jamás.
+
+De Tarija, la estrella algún día
+brillará con más vivo fulgor;
+entre tanto a la patria cantemos
+dulces himnos de paz y de amor.
+
+
+La alba, sien de Tarija se ostenta,
+coronada de verde laurel,
+y el escudo que España le diera
+con su lema: "Muy leal y muy fiel".
+
+
+
+    </pre>
+          <H3> HISTORIA</H3>  <a href="#">  El himno a Tarija fue escrito en homenaje a la Batalla de la Tablada, del 15 de abril de 1817, encabezada por el Coronel Gregorio Araoz La Madrid, junto a los guerrilleros tarijeños Eustaquio “Moto” Méndez, Francisco Uríonda, Ramón Rojas y José María Aviles.
+
+El 25 de enero de 1893, en una sesión especial por el Honorable Consejo Municipal, fue aprobado y adoptado como himno a Tarija. 
+        </a>
+        </div>
+
+        <!-- Himno 9 -->
+        <div class="himno" data-nombre="Himno al departamento de Potosí">
+            <h3>  HIMNO AL DEPARTAMENTO DE POTOSI  </h3>
+        <h3> Letra: Daniel Campos </h3>
+        <h3> Música:Manuel Romero </h3>
+         <a href="https://youtu.be/GUpgm_SAcxs?si=YxT1_oORjmEXSgZt" target="_blank">
+
+        <img src="IMAGEN/potosi.jpg" alt="Bandera de Bolivia">
+      </a>
+             <pre class="letra">
+Hogar seas bendito
+de paz y libertad,
+asilo del proscrito
+que lucha en la verdad.
+
+De Bolivia en el suelo fecundo
+el pendón del hogar se alza aquí,
+contemplad que ondea ante el mundo
+en la cima del gran Potosí.
+
+En la misma montaña en que hiciera,
+escalando con paso triunfal,
+tremolar nuestra patria bandera,
+de Bolívar el brazo inmortal.
+
+
+Cuando un tiempo la América bella
+sus cadenas forjó la maldad,
+de ti ¡oh pueblo! brotó la centella
+que primero escribió: Libertad.
+
+Fue un Ibáñez el mártir y el bravo
+que, retando el poder español,
+las tinieblas rasgó del esclavo
+como rasga las nubes el sol.
+
+Ahora ¡oh pueblo! que es tuyo el destino
+de luz del alba fulgura en tu sien,
+adelante, adelante... al camino
+digno atleta a luchar por el bien.
+
+Que aquí tengan la ley y el derecho
+el trabajo y virtud, noble altar,
+cuyo augusto dintel sepa el pecho
+como muro de bronce guardar.
+
+    </pre>
+            <H3> HISTORIA </H3><a href="#">  El Himno a Potosí fue escrito en homenaje a la Revolución Libertaria del 10 de noviembre de 1810, después del triunfo de los patriotas en la Batalla de Suipacha.
+
+El himno fue estrenado el 12 de noviembre de 1887 a las 9 de la mañana en la casa particular del Sr. Smith.
+
+
+El Himno está compuesto por 3 partes y cada parte 3 estrofas.</a>
+        </div>
+
+        <!-- Himno 10 -->
+        <div class="himno" data-nombre="Himno al departamento de Chuquisaca">
+<h3>  HIMNO AL DEPARTAMENTO DE  CHUQUISACA </h3>
+        <h3> Letra:  Ricardo Mújia  </h3>
+        <h3> Música:  Eduardo Berdecio</h3>
+              <a href="https://youtu.be/F58HvOz0wVc?si=EKMMvhvKP1ptR0uc" target="_blank">
+
+        <img src="IMAGEN/chuquisaca.jpg" alt="Bandera de Bolivia">
+        </a>
+            <pre class="letra">
+Veinticinco de mayo en oriente
+del sol brilla en el carro triunfal.
+Deja ¡oh! Charcas que irradie en tu frente
+de la gloria el laurel inmortal.
+
+Libertad, libertad es el grito
+que se escucha doquier resonar
+de las grietas andinas al llano
+y del llano a las ondas del mar.
+
+A la luz sonrosada de oriente
+que acaricia tu sien virginal
+alza ¡oh Charcas! dichosa la frente
+y recuerda tu gloria inmortal.
+
+El pampero le lleva en sus alas
+hasta el antro en que ruge el jaguar
+y en las rocas los nidos de cóndores
+se estremecen al oírle vibrar.
+
+Libertad, libertad y descienden
+las legiones al campo a luchar,
+y sucumben los héroes clamando:
+"Nuestra vida por ti, libertad".
+
+Vencedoras las huestes altivas
+forman pueblos, familia y hogar
+y en el cielo dibujase el iris,
+que cobija su dulce heredad.
+
+
+    </pre>
+            <H3> HISTORIA </H3>
+            <a href="#"> El himno fue escrito en memoria al Primer Grito Libertario del 25 de mayo de 1809. Obtuvo el Primer Premio en un concurso convocado en 1908 para celebrar los cien años del levantamiento chuquisaqueño del 25 de mayo, destacándose entre 35 composiciones que compitieron en aquel histórico Certamen Musical Literario, recibiendo sus autores como justo premio una medalla de oro y 500 bolivianos. El himno está compuesto por 2 partes.
+        </a>
+        </div>
+
+        <!-- Himno 11 -->
+        <div class="himno" data-nombre="Himno al departamento Pando">
+            <h3>  HIMNO AL DEPARTAMENTO DE PANDO  </h3>
+        <h3> Letra: Wálter Fernández Calvimontes </h3>
+        <h3> Música:Wálter Fernández Calvimontes </h3>
+            <a href="https://youtu.be/2McffqLm57o?si=LN9WJEGT8mbD2cQl" target="_blank">
+
+        <img src="IMAGEN/16jpg.jpg" alt="Bandera de Bolivia">
+        </a>
+
+                   <pre class="letra">
+Tierra santa vestida de gloria,
+en tus venas hay sangre de sol.
+Ahora es tuya por siempre la historia,
+aunque doble y redoble el tambor.
+
+
+En tus cinco provincias unidas
+suena el yunque de tu corazón.
+Jamás ellas podrán ser vencidas
+ni humilladas al son del cañón.
+
+Tahuamanu...¡Abuná...! Centinelas
+afilando el clarín de su voz.
+Manuripi, un brochazo de estrellas
+sobre el lienzo del Madre de Dios.
+
+Todos juntos, la paz levantemos
+sin temor de paisajes ni edad.
+Y a los cuatro horizonte cantemos
+libertad... libertad... libertad...!
+
+El jardín de las flores es Pando,
+su riqueza es de bosques y cristal,
+donde el hombre defiende sangrando
+palmo a palmo el honor nacional.
+
+
+Sacrosanto pedazo de suelo
+Yo te ofrezco mi amor, porque se
+Que los tres atributos de un pueblo
+Son: La Fuerza, el Trabajo y la Fe … … !
+
+    </pre>
+            <a href="#"> El himno a Pando fue escrito en memoria a la Creación del Departamento de Pando del 24 de septiembre de 1938, en base al Territorio Nacional de Colonias durante la Presidencia del Teniente Coronel Germán Busch teniendo como su primera Capital a la población de Puerto Rico y posteriormente la ciudad de Cobija. El himno contiene 6 estrofas, teniendo como autores en letra a Don Walter Fernández Calvimontes y en música a Don Fortunato Uribe.
+        </a>
+        </div>
+
+        <!-- Himno 12 -->
+        <div class="himno" data-nombre="Himno al departamento de Beni">
+             <h3>  HIMNO AL DEPARTAMENTO DE BENI  </h3>
+        <h3> Letra: Alfredo Pereyra Lanza </h3>
+        <h3> Música:Rafael Seghers </h3>
+            <a href="https://youtu.be/2McffqLm57o?si=LN9WJEGT8mbD2cQl" target="_blank">
+
+        <img src="IMAGEN/11.jpg" alt="Bandera de Bolivia">
+                    </a>
+             <pre class="letra">
+anto victorioso pueblo de leyenda,
+tu himno de trabajo, libertad y unión;
+y en misterioso rumor de su selva,
+con eco vibrante suena tu canción.
+
+
+
+El verde que flamea en mi bandera,
+emblema de esperanza y de grandeza,
+es la imagen del Beni, la riqueza
+de esta tierra feliz de promisión.
+
+Y como el sol que surge en el oriente
+e ilumina los llanos y la sierra,
+será para Bolivia nuestra tierra,
+promesa de ventura, paz y unión.
+
+Si la ambición bastarda de un vecino
+humillar a mi patria pretendiera
+bajo el verde listón de mi bandera
+iremos con orgullo a combatir.
+
+Y nuestro himno de paz y trabajo,
+tornárase en rugido de venganza
+y, puesta en la victoria la esperanza,
+gritaremos ser libres o morir.
+
+    </pre>
+           <H3> HISTORIA </H3>
+            <a href="#"> El Himno a Beni, fue escrito en homenaje a la Creación del Departamento del Beni y Primer Aniversario de la Batalla de Ingavi, del 18 de noviembre de 1841, durante el gobierno del presidente General José Ballivián.
+        </a>
+        </div>
+
+        <!-- Himno 13 -->
+        <div class="himno" data-nombre="Himno al departamento de Oruro">
+            <h3>  HIMNO AL DEPARTAMENTO DE ORURO  </h3>
+        <h3> Letra: José Encinas Nieto </h3>
+        <h3> Música:César Achaval </h3>
+           <a href="https://youtu.be/LKl6PEBbwIA?si=-VEUOReWoKYdlVpz" target="_blank">
+        <img src="IMAGEN/ORURO .jpg" alt="Bandera de Bolivia">
+      </a>
+  <pre class="letra">
+Cuando irradia el fulgor de la aurora
+al morir en la tierra de capuz,
+todo el mundo de pie te saluda
+porque nace en tus cumbres la luz.
+
+El Sajama es el trono sublime
+do se asienta la hermosa deidad,
+la que vino radiante del cielo,
+coronada de luz y libertad.
+
+Pagador, el titán de los Andes
+ante quien humillóse el león,
+como Dios separando tinieblas
+con su genio forjó otra creación.
+
+Él, también en el mar de la vida
+cuál Colón otro mundo nos da:
+Libertad, que es el mundo bendito
+donde vive feliz el mortal.
+
+
+
+    </pre>
+            <H3> HISTORIA </H3>
+            <a href="#">El Himno a Oruro fue escrito en homenaje al Levantamiento Libertario del 10 de febrero de 1781, encabezado por Sebastián Pagador y Jacinto Rodríguez. El año 1929, el himno fue declarado oficialmente como tal. Los como autores en la letra a Don José Encinas Nieto y en música My de Banda Cesar Achaval Cárdenas. </a>
+        </div>
+
+        <!-- Himno 14 -->
+        <div class="himno" data-nombre="Himno al departamento de Cochabamba">
+           <h3>  HIMNO AL DEPARTAMENTO DE COCHABAMBA  </h3>
+        <h3> Letra:  Benjamín Blanco </h3>
+        <h3> Música: Teófilo Vargas</h3>
+             <a href="https://youtu.be/MvLcoa5Ui2Y?si=HhznKwqj3_mTQ78b" target="_blank">
+
+        <img src="IMAGEN/cocha.jpg" alt="Bandera de Bolivia">
+        </a>
+            <pre class="letra">
+Brilla el sol de septiembre radiante,
+reflejando la gloria inmortal
+del gran pueblo que firme y constante
+fue el primero en la lucha marcial.
+
+Libertad de Tunari en la cumbre,
+ya su solio por siempre fijó;
+la cadena de vil servidumbre
+Cochabamba esforzada rompió.
+
+De sus hijos el noble ardimiento
+su altivez y denuedo sin par,
+despertaron el bélico aliento
+de cien pueblos que van a luchar.
+
+Coro:
+
+Brilla el sol… etcétera.
+Suena entonces el grito de gloria
+y se enciende la guerra por fin,
+Su jornada de eterna memoria
+son Aroma, Ayacucho y Junín.
+
+Sus proezas la fama pregona
+de una en otra apartada región,
+y sus timbres preclaros blasona,
+ley, deber, patriotismo y unión.
+
+Coro:
+
+Brilla el sol… etcétera.
+Nuestros padres tenaces lucharon
+anhelando un grandioso ideal;
+Y una patria feliz nos legaron,
+con el nombre de un héroe inmortal.
+
+Y ese nombre que el mundo venera,
+que es emblema de patria y honor,
+resplandece en su hermosa bandera,
+entre rayo de luz y esplendor.
+
+Coro:
+
+Brilla el sol… etcétera.
+Cochabamba la enseña bendita
+ya flamea, magnánima y fiel;
+el valor en su pecho palpita
+y en su frente se ostenta el laurel.
+
+Que el gran pueblo que habita
+esta tierra, siempre amena florida y
+feraz, es tremenda y terrible en la
+guerra, justiciero y clemente en la paz.
+
+    </pre>
+           <H3> HISTORIA </H3>
+            <a href="#"> Escrito en memoria a la Revolución Libertaria de Cochabamba del 14 de septiembre de 1810, conducido por los patriotas Francisco del Rivero, Melchor Guzmán Quitón y Esteban Arce, quien tuvo una efectiva y brillante participación. Estuvieron al mando de dos mil patriotas, y se sublevaron contra las autoridades realistas.</a>
+        </div>
+
+        <!-- Himno 15 -->
+        <div class="himno" data-nombre="Himno al deportista boliviano">
+            <h3>  HIMNO AL DEPORTISTA BOLIVIANO </h3>
+        <h3> Letra: Dn. Federico Nielsen Reyes
+
+ </h3>
+        <h3>Música: Dn. Adrián Patino Carpio
+
+  </h3>
+             <a href="https://youtu.be/C9Snw2Z_n7I?si=2BoGPHWbr9oJj3nr" target="_blank">
+
+        <img src="IMAGEN/DEPORTISTAS.jpg" alt="Bandera de Bolivia">
+        </a>
+             <pre class="letra">
+          Sanos y fuertes la frente altiva,
+
+Airosos marchemos con rítmico son;
+
+Baña el sol nuestra tierra nativa
+
+Vivo late el boliviano corazón.
+
+ 
+
+Por el deporte viril y fuerte
+
+Patria haremos potente y unida;
+
+Si inacción significa muerte
+
+Solo el dinamismo es para la vida.
+
+ 
+
+CORO:
+
+Camaradería, vigor;
+
+Lucha caballeresca, valor;
+
+¡Adelante!, ¡Adelante!,
+
+Deportistas: ¡Adelante! (Bis)
+    </pre>
+            <H3> HISTORIA <7H3>
+                <a href="#">  Este himno fue escrito en honor todos a los Deportistas Bolivianos en todas sus ramas y disciplinas; fue interpretado por primear vez en el Festival Deportivo Nacional realizado en el Estadio Hernando Siles de La Paz.  Años después, este himno fue declarado el distintivo oficial de todos los deportistas bolivianos.</a>
+        </div>
+
+        <!-- Himno 16 -->
+        <div class="himno" data-nombre="Himno a la Madre">
+                   <h3> HIMNO A LA MADRE  </h3>
+        <h3> Letra: Dn. Roberto Bustamante</h3>
+        <h3> Música: Dn. Filomeno Rivero
+ </h3>
+                                    <a href="https://youtu.be/1TuR-xmwB6k?si=7XFlJEJqx0-nhpF8" target="_blank">
+
+        <img src="IMAGEN/MADRE.jpg" alt="Bandera de Bolivia">
+        </a>
+           
+            <pre class="letra">
+          Palpitantes de amor y de anhelo
+a la madre elevemos la voz,
+dirigiendo su imagen al cielo
+cual si fuera la imagen de Dios.
+
+En la madre el pesar se depura
+la grandeza en su vida se encierra,
+bendigamos su inmensa ternura
+nuestra dicha suprema en la tierra.
+
+Palpitantes de amor y de anhelo…
+
+Abnegada soporta las cruces,
+que por buena le carga el dolor;
+es la ostia su frente de luces,
+y su pecho es el cáliz de amor.
+
+Hoy la ciñen laureles y palmas,
+y por ella con hondo fervor
+en plegarias se tornan las almas
+y la espina convirtiese en flor.
+
+Palpitantes de amor y de anhelo…
+    </pre>
+           <H3> HISTORIA </H3>
+            <a href="#">  En Bolivia, el Día de la Madre no es solo una fecha más en el calendario; es una conmemoración que lleva historia y heroísmo. Mientras que en muchos países esta celebración está ligada a figuras religiosas como la Virgen María, en Bolivia su origen se remonta a un acto de valentía extraordinario que marcó la lucha por la independencia.
+</a>
+        </div>
+
+        <!-- Himno 17 -->
+        <div class="himno" data-nombre="Canto a Bolívar">
+            <h3>Canto a Bolívar</h3>
+        <h3> Letra: Claudio Moreno Palacios</h3>
+        <h3> Música: Zenón Eduardo U.</h3>
+               <a href="https://youtu.be/8pj4Ddxk5xY?si=S95wXQtJ9wl0T3w3" target="_blank">
+
+        <img src="IMAGEN/BOLIVIARR.jpg" alt="Bandera de Bolivia">
+        </a>
+             <pre class="letra">
+Es el canto guerrero de gloria,
+que se escucha en lejano confín,
+es la voz del clarín de victoria
+de Pichincha, Ayacucho y Junín.
+
+Como rayo de viva centella,
+su figura resplandece en la cumbre;
+desde el cielo de un mundo destella
+el fulgor de su genio de lumbre.
+
+En las lides poeta y soldado,
+con su acero la lira vibró.
+Y si ante Eros postróse admirado,
+Marte altivo su sien coronó.
+</PRE>
+            <H3> HISTORIA </H3>
+            <a href="#">El Canto a Bolívar es una composición en homenaje al Libertador Simón Bolívar, quien fue primer presidente y héroe de la independencia de Bolivia y Sudamérica. La composición consta de 2 partes cada una de 4 estrofas, siendo sus compositores Claudio Moreno Palacios (letra) y Zenón Eduardo U. (música)./a>
+        </div>
+
+        <!-- Himno 18 -->
+        <div class="himno" data-nombre="Canto al Maestro">
+            <h2> HIMNO AL MAESTRO  </h3>
+        <h3>  letra: Juan Manuel Thorrez Rojas
+</h3>
+        <h3>  Música: Juan Manuel Thorrez Rojas
+ </h3>
+               <a href="https://youtu.be/xH2UoreTe24?si=fHTb3M4lhkBaK2nd" target="_blank">
+
+        <img src="IMAGEN/maestro.jpg" alt="Bandera de Bolivia">
+        </a>
+             <pre class="letra">
+         Entonemos un himno de gloria
+cual se canta una marcha triunfal,
+en honor al maestro que enseña
+el camino de fe y de bondad.
+
+Mil coronas de lauro le ciñen
+esa frente repleta de ideal,
+es el maestro que lleva en su alma
+la pureza de luz y verdad.
+
+Tiene el alma tan pura y serena
+cual las aguas de un gran manantial,
+estrechemos sus manos tan tiernas
+que están  llenas de felicidad.
+
+Nada puede quebrar su conciencia,
+Nada agota su sed de verdad.
+Es el maestro a quien canta la gloria
+sus canciones de paz y bondad.
+
+Entonemos un himno de gloria
+cual se canta una marcha triunfal,
+en honor al maestro que enseña
+el camino de fe y de bondad. 
+    </pre>
+          <h3> HISTORIA</H3>
+            <a href="#"> Este himno fue creado para homenajear a todos los educadores de Bolivia cada 6 de junio. El Dr. Bautista Saavedra, durante su gobierno, estableció esta fecha mediante un Decreto Supremo el 24 de mayo de 1924, conmemorando el natalicio del Dr. Profesor Modesto Omiste Tinajeros, quien fue un pionero en la educación boliviana. Omiste Tinajeros nació el 6 de junio de 1840 en el departamento de Potosí. Es importante mencionar que Omiste fue el educador de los doctores Juan Misael Saracho y Daniel Sánchez Bustamante, quienes fueron figuras notables en la educación y tuvieron un impacto significativo en las políticas educativas de Bolivia.</a>
+        </div>
+
+        <!-- Himno 19 -->
+        <div class="himno" data-nombre="Canto a Avaroa">
+           <H3> CANTO A AVAROA  </h3>
+        <h3>Música: Luis Felipe Arce
+</h3>
+        <h3>Letra: Luis Felipe Arce
+  </h3>
+                <a href="https://youtu.be/WTNmXB5xrz0?si=93rsDJ8TE33KP7WU" target="_blank">
+
+        <img src="IMAGEN/Eduardo.jpg" alt="Bandera de Bolivia">
+        </a>
+             <pre class="letra">
+       Cantemos…
+Un himno nuevo al valor
+Buscando….
+Un ritmo bello de amor.
+
+Al hombre que supo audaz defender
+La Patria amada que le vio nacer,
+Llenemos de amor y gloria
+Al hombre que supo morir.
+
+Abaroa es el sol de gloria
+Que en los campos de muerte brilló,
+Preludiando canción de victoria
+Que el coraje su frente ciñó.
+
+Es por eso que Eduardo Abaroa
+Irá en los pliegues del bello pendón
+Reflejando su imagen de gloria
+Palpitando su gran corazón.   
+    </pre>
+          <H3> HISTORIA</H3>
+          < <a href="#">El canto a Avaroa fue escrito, por el Profesor Luís Felipe Arce, en homenaje al patriota Defensor de Calama y el Litoral Boliviano, Don Eduardo Avaroa.
+
+Don Eduardo Avaroa nació el 13 de octubre de 1838 en San Pedro de Atacama, hijo primogénito, fue Tenedor de Libros y Miembro del Honorable Consejo Municipal de su tierra. Murió en el Puente del Topater, sobre el Rio Loa el 23 de marzo de 1879, a la edad de 40 años.
+
+Este canto está compuesto por 4 estrofas.</a>
+        </div>
+
+        <!-- Himno 20 -->
+        <div class="himno" data-nombre="Colorados de Bolivia">
+         <h3>   COLORADOS DE BOLIVIA</h3>
+        <h3> Letra: Gregorio Reynolds
+ </h3>
+        <h3>  Música: Mauricio Mancilla
+</h3>
+                    <a href="https://youtu.be/Zgq9Y4uzfYI?si=VYWp4sgWbSr5nRyk" target="_blank">
+
+        <img src="IMAGEN/colorados.jpg" alt="Bandera de Bolivia">
+        </a>
+              <pre class="letra">
+Con la gran marcha militar
+de los colorados
+avancemos rumbo al ideal
+a paso marcial.
+
+El ondulante palpitar
+de nuestra bandera
+lleva ya su rumor de mar
+hasta nuestro hogar.
+
+Hay que escuchar
+el sonoro raudal
+de nuestra tricolor
+tendida al Litoral
+y el del clarín que aumentará nuestro fervor
+
+Hay que salvar con sereno valor
+la única senda que
+dio el boliviano honor,
+ha de encontrar el
+esplendor de lo que fue
+
+Vibró el clarín desde el
+monte hasta el mar;
+oíd el épico son
+que ha de avivar la luz del la fe
+
+Vibró el clarín, Boliviano oíd
+marchemos con hondo afán
+a conquistar un haz de laurel
+
+Gloria al campeón
+que con desdén
+fue contra cien
+de una legión
+
+    </pre>
+         <H3> HISTORIA </H3>
+            <a href="#"> El Regimiento de Infantería 1 "Colorados de Bolivia", conocido popularmente como los "Colorados", es una unidad militar de élite del Ejército de Bolivia. Su historia está profundamente entrelazada con los eventos más significativos de la nación, y su papel ha sido crucial en diversos momentos de la historia  boliviana.</a>
+        </div>
+
+        <!-- Himno 21 -->
+        <div class="himno" data-nombre="Himno al Litoral y Marcha Naval">
+              <h3>  HIMNO AL LITORAL Y MARCHA NAVAL </h3>
+        <h3> Letra: Gastón Velasco Carrasco
+
+ </h3>
+        <h3>Música: Mario Velasco Otero
+
+  </h3>
+         <a href="https://youtu.be/29yLFlqTuUM?si=H5ZbojtTLGjHHtQR" target="_blank">
+
+        <img src="IMAGEN/marcha.jpg" alt="Bandera de Bolivia">
+        </a>
+           <pre class="letra">
+¡Adelante bolivianos!
+
+Marchemos hacia el mar
+
+que la patria nos reclama
+
+el cautivo Litoral.
+
+ 
+
+Todo anhelo y esperanza
+
+es volver a nuestro mar,
+
+que pronto tendrá Bolivia
+
+otra vez su mar, su mar.
+
+ 
+
+Antofagasta boliviana,
+
+Tocopilla, Mejillones y Taltal,
+
+con Cobija y Calama
+
+otra vez volverán.
+
+ 
+
+Antofagasta boliviana,
+
+Tocopilla, Mejillones y Taltal,
+
+con Cobija y Calama
+
+otra vez volverán.
+
+
+    </pre>
+            <H3> HISTORIA </H3>
+             <a href="#"> Fue escrito, para perpetuar en la memoria de las generaciones bolivianas, la pérdida del Litoral Boliviano durante la invasión chilena que desencadenó en los sucesos de la guerra del pacífico; el himno nos recuerda que Bolivia nació a la vida Republicana con acceso soberano al Mar.
+
+ </a>
+        </div>
+
+        <!-- Himno 22 -->
+        <div class="himno" data-nombre="Canto a Murillo">
+            <h3> CANTO A MURILLO  </h3>
+        <h3> Letra y Música: Prof. Luís Felipe Arce. </h3>
+       
+             <a href="https://youtu.be/TrnuVzGb8w8?si=T1d4BmVksHHEpOW9" target="_blank">
+
+        <img src="IMAGEN/murillo.jpg" alt="Bandera de Bolivia">
+        </a>
+            <pre class="letra">
+La victoria grandiosa de Julio
+
+En el alma del pueblo vibró,
+
+Nueva vida, nuevos hechos,
+
+A Bolivia una gloria le dio.
+
+ 
+
+Murillo mostró ante el mundo
+
+El coraje que su alma asombró,
+
+Y la luz de su tea bendita
+
+A los pueblos de América alumbró.
+
+ 
+
+Desde entonces somos libres,
+
+Bajo un cielo sin igual,
+
+Entonando por doquiera
+
+La gloriosa epopeya inmortal.
+
+ 
+
+Cuando el viento del Illimani
+
+Bata a ritmo nuestro pendón,
+
+¡Oh! Cantemos a Murillo
+
+Esta noble y sentida canción.
+
+    </pre>
+           <H3> HISTORIA </H3>
+             <a href="#">Fue escrita en memoria del Protomartir de La Independencia Don Pedro Domingo Murillo.</a>
+        </div>
+
+        <!-- Himno 23 -->
+        <div class="himno" data-nombre="Melodías de América">
+             <h3> MELODIAS DE AMERICA </h3>
+        <h3> Letra y música: Rodolfo Sciammarella </h3>>
+            <a href="https://youtu.be/4crOpeDXkPA?si=pCqLcRiu7sBBM8Mp" target="_blank">
+
+        <img src="IMAGEN/MELODIAS DE AMERICA.jpg" alt="Bandera de Bolivia">
+        </a>
+           <pre class="letra">
+
+Un canto de amistad
+de buena vecindad,
+unidos nos tendrán eternamente.
+Por nuestra libertad,
+por nuestra lealtad,
+debemos de vivir gloriosamente.
+
+
+Un símbolo de paz
+alumbrará el vivir,
+de todo el continente americano,
+fuerza de optimismo,
+fuerza de hermandad,
+será este canto de buena vecindad.
+
+Argentina, Brasil y Bolivia,
+Colombia, Chile y Ecuador,
+Uruguay, Venezuela y Honduras
+Guatemala y El Salvador
+Costa Rica, Haití, Nicaragua,
+Cuba y Paraguay.
+Norteamérica, México y Perú,
+Santo Domingo, Puerto Rico y Panamá,
+
+
+Son hermanos soberanos de la libertad,  (bis)
+
+
+    </pre>
+            <H3> HISTORIA </H3>
+             <a href="#">Melodías de América es un canto emblemático que celebra la solidaridad y la fraternidad en el continente americano. Estrenada en homenaje a la Primera Conferencia Americana de 1890, proclamada como el Día de las Américas, esta composición evoca la historia y la unidad de la región.
+
+Su música resuena con la diversidad cultural y la identidad compartida de los pueblos americanos. Esta fecha histórica simboliza la colaboración y el bienestar en toda América, fortaleciendo los lazos de amistad entre sus naciones.
+    </a>
+        </div>
+
+        <!-- Himno 24 -->
+        <div class="himno" data-nombre="La patria">
+               <h3> LA PATRIA  </h3>
+        <h3>  Letra: Benjamín Guzmán.</h3>
+        <h3>Música: Juan Enrique Jurado. </h3>
+           <div class="https://youtu.be/EDdk0tTjAYg?si=JTmU86-wNPpo5hIThimno-imagen">
+            <a href="" target="_blank">
+
+        <img src="IMAGEN/PATRIA.jpg" alt="Bandera de Bolivia">
+        </a>
+      </div>
+             <pre class="letra">
+La Patria es el amor
+Es la dicha es el hogar
+Es el afecto al altar
+Es consuelo en el dolor
+
+Es el más santo cariño
+Aquello que más se adora
+Por ella el anciano llora
+Por ella sonríe el niño
+
+Por ella el pecho suspira
+Por ella el alma se inquieta
+Por ella tiene el poeta
+Tanta dulzura en su lira
+
+A ella van los ojos fijos
+En el goce o la tristeza
+Por ella la madre reza
+Al rezar para sus hijos
+
+
+
+La Patria, es el torrente, es el mar
+Es arroyo, es laguna
+Es nuestro sepulcro y cuna
+Nuestra madre y nuestro hogar
+
+La Patria, es la palmera gigante
+Es el musgo de la grieta
+Es la azulada violeta
+Es la azucena fragante
+
+La Patria, es el sol que nos alumbra
+El aire que nos refresca
+Es la cabaña grotesca
+Y el alcanzar que deslumbra
+
+Es el verde y grato suelo
+Sembrado de flores bellas
+Es ese mundo de estrellas
+Que fulguran en el cielo
+
+
+Es el ruiseñor que canta
+Es la paloma que pía
+Es el moribundo día
+Y el astro que se levanta
+
+La Patria, es la palmera...
+La Patria, es el torrente…
+La Patria, es el sol que...
+La Patria!!!
+
+    </pre>
+            <H3> HISTORIA </H3>
+             <a href="#"> La Patria es una hermosa composición dedicada a nuestra Bolivia, fue adoptada e interpretada por las bandas militares de nuestras fuerzas armadas de nuestra nación para actos cívicos en versión de marcha, quizás por el profundo contenido patriótico que se encuentra en cada línea de su singular letra.  Esta misma versión en marcha es interpretada por las bandas de las distintas unidades educativas de nuestro país en actos de celebraciones cívicas.
+
+Bolivia lleva su nombre en homenaje al Libertador Simón Bolívar, nombre propuesto por el diputado potosino Presbítero Manuel Martín Cruz, en la Asamblea Constituyente del año 1826.  El actual territorio de Bolivia en su evolución histórica, ha sido conocido con los nombres de: Kollao, en la cultura colla-aimara, en el incario como kollasuyo, en la Colonia con el hombre de Charcas, durante la indendencia, Alto Perú para diferenciarlo del Bajo Perú, durante la fundación de la República tuvo el nombre de "República Bolívar" y finalmente, Bolivia que es su nombre en la actualidad.
+      
+    </a>
+        </div>
+
+        <!-- Himno 25 -->
+        <div class="himno" data-nombre="Himno nacional en aymara">
+            <h3> HIMNO NACIONAL EN AYMARA </h3>
+        <h3> Aruskipäwi: José Ignacio de Sanjinés </h3>
+        <h3> Taki: Benedetto Vincentti Franti</h3>
+             <a href="https://youtu.be/VQMhCP-2OD4?si=QPv1dNU91CbejP7u" target="_blank">
+
+        <img src="IMAGEN/14.jpg" alt="Bandera de Bolivia">
+        </a><pre class="letra">
+Bolivian jaqinakatakixa
+
+Phuqhasiw jiwasan suyt’ataru
+
+Qhispiyataw qhispiyataw markasaxa
+
+T’aqhisit jakañax tukusxiw.
+
+Ch’axwañanakana sarnaqaña
+
+Nuwasiñas, warariñas tukusxiwa
+
+Uka ch’axwañanakata mistusina
+
+Jichhurux kusisit q’uchuñani.
+
+Coro:
+
+Markasana suma sutipa
+
+Jach’ar aptas sum arsuñani
+
+Markasatxa sayt’asipxañani
+
+¡Jiwañan janir t’aqhiskasina! (bis)
+
+    </pre
+          <H3> HISTORIA </H3>
+             <a href="#">Tata Qullasuyu jach’a taki Leopoldo Benedetto Vincenti wakichawayiwa,
+ukhamaraki aru luririwa José Ignacio de Sanjinés.
+Nayrïri uruwa lapaka phaxsinxa, 1845 marana, uñstayatawa.
+Aka taki jach’a Bolivia marka jaqinakaru chuymapxatapataki,
+patriótica amuyu uñacht’ayituwa.</a>
+        </div>
+
+        <!-- Himno 26 -->
+        <div class="himno" data-nombre="Himno nacional en guaraní">
+             <h3> HIMNO NACIONAL EN GUARANI </h3>
+        <h3>Moñe’ẽrã: José Ignacio de Sanjinés  </h3>
+        <h3> Purahei: Benedetto Vincentti Franti</h3>
+             <a href="https://youtu.be/5wBI_Qd2jJI?si=kJHmltoBllfBpw91" target="_blank">
+
+        <img src="IMAGEN/14.jpg" alt="Bandera de Bolivia">
+        </a>
+            <pre class="letra">
+Voriviaigua yerovia tuichaque
+
+temimbota yaipotavae oyeapo
+
+oyeyorama kuae ñande ivi
+
+apama tembiokuaira yaikovae.
+
+Maemegua pichü oñenduäma
+
+ñande ipireta jokope omano
+
+ipoepikape añave yaiko väera
+
+mboroaiu reve päve kuae ivipe.
+
+Coro:
+
+Ñamboeteka ñande ivi
+
+ivate rupi jembipe yaechaka
+
+yasapukai metei rami
+
+ngaraama tembipi yaikoye.
+
+    </pre>
+           <H3> HISTORIA </H3>
+             <a href="#">etã purahéi guasu oñemoheñói Leopoldo Benedetto Vincenti rehegua,
+ha iñe’ẽ ñe’ẽrã omba’éva José Ignacio de Sanjinés.
+Oñepresenta ra’e arapokõindýpe 18 jasypateĩ 1845-pe.
+Ko purahéi ohechauka ñane retãygua espíritu patriótico rehegua
+    </a>
+        </div>
+
+        <!-- Himno 27 -->
+        <div class="himno" data-nombre="Himno nacional en quechua">
+            <h3> HIMNO NACIONAL EN QUECHUA</h3>
+        <h3> Taki rimay: José Ignacio de Sanjinés </h3>
+        <h3> Taki: Benedetto Vincentti Franti"</h3>
+            <a href="https://youtu.be/sCrHmt-wSTE?si=IiQHi-fQc-CQrJir" target="_blank">
+
+        <img src="IMAGEN/14.jpg" alt="Bandera de Bolivia">
+        </a>
+            <pre class="letra">
+Qullasuyunchik may sumaqchasqa,
+
+munasqanchikmanjina juntakun
+
+kacharisqaña kay llaqtanchikqa
+
+ñak'ariy kamachiypi kaymanta.
+
+Allin sinchi ch'aqwa qayna karqa
+
+tinkupi k'upaypi qayna karqa
+
+kunanqa tinkisqa may kusiypi
+
+misk'i takiyninchikwan jukchasqa
+
+Coro:
+
+Llaqtanchicpa jatun sutinta
+
+sumaq kusiy k'anchaypi jap'inanchik
+
+sutinrayku tatalitananchik
+
+kamachi kanata wañuna. (kutipana)
+ 
+ 
+ 
+    </pre>
+           <H3> HISTORIA </H3>
+            <a href="#">Kay taki hatunqa Leopoldo Benedetto Vincentiwan rurakusqa,
+rimayninqa José Ignacio de Sanjinéspaqmi.
+Ñawpaqtaq 1845 watapi, noviembre 18 punchawpi rikusqañan.
+Kay takiqa Bolivia runakunaq sonqonta, patriotismo spiritonta rikuchin.</a>
+        </div>
+   
+
+   <div class="himno" data-nombre="Himno nacional en quechua">
+            <h3> VIVA MI PATRIA BOLIVIA</h3>
+        <h3>  Letra y Música: Apolinar Camacho
+
+</h3>
+    
+            <a href="https://youtu.be/gyXxGuPEZIg?si=YysQ42Ss-lNNir2k" target="_blank">
+
+        <img src="IMAGEN/s.jpg" alt="Bandera de Bolivia">
+        </a>
+            <pre class="letra">
+
+ Viva mi Patria Bolivia,
+una gran nación.
+Por ella doy mi vida,
+también mi corazón.
+
+Esta canción que yo canto,
+la brindo con amor,
+a mí Patria Bolivia,
+que quiero con pasión.
+
+La llevo en mi corazón,
+y le doy mi inspiración.
+Quiere a mi Patria Bolivia,
+como la quiero yo.
+
+Como la quiero yo.
+
+
+ 
+    </pre>
+           <H3> HISTORIA </H3>
+            <a href="#">La historia de "Viva mi patria Bolivia" narra su origen como la cueca "A Bolivia", compuesta en 1939 por Apolinar Camacho. Ganó gran popularidad en 1963, cuando la gente la adoptó como un himno de orgullo nacional durante el Campeonato Sudamericano de Fútbol, que Bolivia ganó en casa. Hoy en día, es considerada el "segundo himno" de Bolivia y se canta en eventos patrióticos.  </a>
+        </div>
+    </div>
+
+     
+
+</div>
+
+<script>
+// Mostrar contenido al hacer click
+document.getElementById('btn-ingresar').addEventListener('click', () => {
+    document.getElementById('entrada').style.display = 'none';
+    document.getElementById('contenido').classList.remove('oculto');
+});
+
+// Buscador de himnos
+const buscador = document.getElementById('buscador');
+buscador.addEventListener('input', () => {
+    const valor = buscador.value.toLowerCase();
+    document.querySelectorAll('.himno').forEach(h => {
+        const nombre = h.getAttribute('data-nombre').toLowerCase();
+        h.style.display = nombre.includes(valor) ? 'block' : 'none';
+    });
+});
+
+
+</script>
+
+</body>
+</html>
